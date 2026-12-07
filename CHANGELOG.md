@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Declare the existing MIT license through an SPDX expression and explicit license-file metadata, using setuptools 77.0.3 or later.
+- Add project homepage and licensing-document links to package metadata.
+- Clarify contribution authority, third-party provenance, and preservation of required notices without copyright assignment.
+
 ## 0.1.1 — 2026-12-07
 
 - Return a JSON runtime error when resolving the package root encounters a symlink loop on Python versions that raise `RuntimeError`.

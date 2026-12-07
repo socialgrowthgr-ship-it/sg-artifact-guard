@@ -125,4 +125,6 @@ Read [PROTOCOL.md](PROTOCOL.md), [CONTRIBUTING.md](CONTRIBUTING.md), and [ROADMA
 
 ## License
 
-[MIT](LICENSE). Contributions are welcome; report reproducible problems using synthetic examples.
+[MIT](LICENSE), including the associated documentation. Commercial use is permitted under MIT; paid implementation and support are optional. Read [licensing and official support / άδειες και επίσημη υποστήριξη](LICENSING.md) for the distinction between the open tool, custom work and official Social Growth support.
+
+Contributions are welcome; report reproducible problems using synthetic examples.
