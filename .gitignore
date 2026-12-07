@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+package/
+manifest*.json
+receipt*.json
+.DS_Store

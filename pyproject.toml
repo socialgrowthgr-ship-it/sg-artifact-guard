@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sg-artifact-guard"
+version = "0.1.0"
+description = "Local consistency checks for versioned creative files and review decision receipts"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+authors = [{name = "Social Growth"}]
+dependencies = []
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Topic :: Utilities",
+]
+
+[project.scripts]
+sg-artifact-guard = "sg_artifact_guard:main"
+
+[project.urls]
+Repository = "https://github.com/socialgrowthgr-ship-it/sg-artifact-guard"
+Issues = "https://github.com/socialgrowthgr-ship-it/sg-artifact-guard/issues"
+
+[tool.setuptools]
+py-modules = ["sg_artifact_guard"]
