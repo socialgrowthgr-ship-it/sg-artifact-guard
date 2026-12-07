@@ -8,6 +8,12 @@ It creates a SHA-256 manifest of explicitly selected files, including a JSON fil
 
 **Status:** v0.1.1, early development. Standalone CLI; no production Studio integration or external adoption is claimed. Built and maintained by [Social Growth](https://socialgrowth.gr).
 
+## Who it can help
+
+Agencies and content teams can evaluate this check where reviewed materials pass to an operator or delivery tool. Developers building approval workflows can inspect and use its local CLI, explicit file selection, and JSON results. Integration and operational benefits still need a real pilot.
+
+This is Social Growth's own development project, shared as open source under MIT. Start with the demo below and the [practical use cases in English and Greek](USE_CASES.md), including optional implementation support. Development evidence for the [v0.1.1 prerelease](https://github.com/socialgrowthgr-ship-it/sg-artifact-guard/releases/tag/v0.1.1): a 26-test suite and a [successful CI run across four jobs](https://github.com/socialgrowthgr-ship-it/sg-artifact-guard/actions/runs/47776642025).
+
 ## What it does
 
 - Freezes a manifest of selected artifacts and their metadata file.
