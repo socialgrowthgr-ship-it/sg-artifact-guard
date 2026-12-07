@@ -13,7 +13,7 @@ import sys
 from datetime import datetime, timezone
 from typing import Any
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 MANIFEST_SCHEMA = "sg-artifact-guard/manifest/v1"
 RECEIPT_SCHEMA = "sg-artifact-guard/receipt/v1"
 MAX_JSON_BYTES = 1_048_576
@@ -133,7 +133,11 @@ def _root_path(root: Path | str) -> Path:
     candidate = Path(root)
     if candidate.is_symlink():
         raise GuardError("package root must not be a symlink")
-    resolved = candidate.resolve(strict=True)
+    try:
+        resolved = candidate.resolve(strict=True)
+    except RuntimeError as exc:
+        # Python 3.10-3.12 report symlink loops as RuntimeError, not OSError.
+        raise GuardError("package root contains a symlink loop") from exc
     if not resolved.is_dir():
         raise GuardError("package root must be a directory")
     return resolved
@@ -264,7 +268,8 @@ def record_decision(root: Path | str, manifest: dict[str, Any], reviewer: str,
     if _time(expires_at, "expires_at") <= current:
         raise GuardError("expires_at must be later than recorded_at")
     return {"schema": RECEIPT_SCHEMA, "manifest_sha256": digest, "reviewer": reviewer,
-            "decision": decision, "recorded_at": current.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "decision": decision,
+            "recorded_at": current.isoformat(timespec="seconds").replace("+00:00", "Z"),
             "expires_at": expires_at}
 
 

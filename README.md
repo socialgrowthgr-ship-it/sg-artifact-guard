@@ -6,7 +6,7 @@ An agency reviews a creative, its caption, and its intended account. A later edi
 
 It creates a SHA-256 manifest of explicitly selected files, including a JSON file describing the delivery context. A review receipt records a decision against the exact manifest digest. Verification fails when a selected file, caption, destination, manifest revision, or receipt binding changes, or when the receipt has expired.
 
-**Status:** v0.1.0, early development. Standalone CLI; no production Studio integration or external adoption is claimed. Built and maintained by [Social Growth](https://socialgrowth.gr).
+**Status:** v0.1.1, early development. Standalone CLI; no production Studio integration or external adoption is claimed. Built and maintained by [Social Growth](https://socialgrowth.gr).
 
 ## What it does
 
@@ -88,7 +88,7 @@ To check file consistency without asserting approval:
 python sg_artifact_guard.py check --root package --manifest manifest.json
 ```
 
-`check` returns `status: "consistent"`. CLI usage errors return `2`. Failed checks, invalid documents, and file-access errors return `1`. Diagnostics are JSON on stderr; successful results are JSON on stdout.
+`check` returns `status: "consistent"`. CLI usage errors return `2` with plain-text usage diagnostics on stderr. Failed checks, invalid documents, and file-access errors return `1` with JSON diagnostics on stderr. Successful results are JSON on stdout.
 
 ## Operating boundaries
 
@@ -109,7 +109,7 @@ python demo.py
 
 The test suite exercises both the Python API and actual CLI processes, including asset and destination changes, stale receipts, expiry boundaries, malformed JSON, path traversal, and symlinks. `demo.py` uses a temporary synthetic package, demonstrates a valid handoff and two rejected edits, then removes its temporary files. It does not publish anything.
 
-Initial local validation: 24 tests passed on Python 3.12.16 / Linux on 2026-12-07. This is development evidence, not a production audit or proof of customer use. Additional platform results should come from CI or a reproducible report.
+Local validation of v0.1.1: 26 tests passed on Python 3.12.16 / Linux on 2026-12-07. This includes two regression tests added after a separate technical review reproduced defects in root-path error handling and four-digit timestamp formatting. This is development evidence, not a production audit or proof of customer use. See the [CI runs](https://github.com/socialgrowthgr-ship-it/sg-artifact-guard/actions) for results tied to specific commits and platforms.
 
 Read [PROTOCOL.md](PROTOCOL.md), [CONTRIBUTING.md](CONTRIBUTING.md), and [ROADMAP.md](ROADMAP.md) before extending the project.
 

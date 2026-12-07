@@ -106,6 +106,16 @@ class PackageTests(unittest.TestCase):
         with self.assertRaises(guard.GuardError):
             self.verify(receipt=dict(self.receipt, expires_at="2025-01-01T09:00:00Z"))
 
+    def test_recorded_timestamp_preserves_four_digit_year(self):
+        for year in (1, 999, 1000):
+            with self.subTest(year=year):
+                current = datetime(year, 1, 1, 9, tzinfo=timezone.utc)
+                receipt = guard.record_decision(
+                    self.root, self.manifest, "synthetic-reviewer", "approve",
+                    f"{year:04d}-01-02T09:00:00Z", now=current)
+                self.assertEqual(receipt["recorded_at"], f"{year:04d}-01-01T09:00:00Z")
+                self.assertEqual(self.verify(receipt=receipt, now=current)["status"], "valid")
+
     def test_missing_asset_fails(self):
         (self.root / "creative.txt").unlink()
         with self.assertRaises(FileNotFoundError):
@@ -201,6 +211,23 @@ class PackageTests(unittest.TestCase):
     def test_unlisted_files_are_outside_selected_package(self):
         (self.root / "unselected.txt").write_text("not selected", encoding="utf-8")
         self.assertEqual(self.verify()["status"], "valid")
+
+    def test_cli_symlink_loop_root_has_json_error(self):
+        loop = self.root / "loop"
+        try:
+            loop.symlink_to("loop", target_is_directory=True)
+        except (OSError, NotImplementedError):
+            self.skipTest("symlink creation unavailable on this platform")
+        output = self.root / "unused-manifest.json"
+        result = subprocess.run(
+            [sys.executable, str(Path(guard.__file__).resolve()), "freeze",
+             "--root", str(loop / "package"), "--metadata", "metadata.json",
+             "--package", "synthetic", "--revision", "1", "--out", str(output),
+             "creative.txt"], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(json.loads(result.stderr)["status"], "error")
+        self.assertEqual(result.stdout, "")
+        self.assertFalse(output.exists())
 
     def test_cli_round_trip_and_changed_asset_exit_code(self):
         script = str(Path(guard.__file__).resolve())
